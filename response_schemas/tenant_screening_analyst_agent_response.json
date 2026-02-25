@@ -1,0 +1,60 @@
+{
+  "agent_name": "Tenant Screening Analyst Agent",
+  "agent_id": "699df2477b974901438b0f41",
+  "description": "Ingests tenant application data (KYC results, parsed bank statements, income data, rental history) and produces a structured risk score (0-100), affordability analysis (percentage of income vs rent), income stability rating (stable/moderate/volatile), fraud/compliance flags, and an approve/caution/decline recommendation with detailed reasoning. Output must include all fields in a structured JSON format.",
+  "agent_type": "json",
+  "accessor": "result",
+  "auto_generated": true,
+  "response_schema": {
+    "risk_score": "number",
+    "risk_level": "string",
+    "affordability_percentage": "number",
+    "affordability_status": "string",
+    "income_stability": "string",
+    "monthly_income": "number",
+    "rent_to_income_ratio": "number",
+    "fraud_flags": [
+      "string"
+    ],
+    "compliance_flags": [
+      "string"
+    ],
+    "recommendation": "string",
+    "recommendation_reasoning": "string",
+    "key_findings": [
+      "string"
+    ],
+    "employment_verification": "string",
+    "rental_history_assessment": "string"
+  },
+  "example_response": {
+    "risk_score": 0,
+    "risk_level": "sample string",
+    "affordability_percentage": 0,
+    "affordability_status": "sample string",
+    "income_stability": "sample string",
+    "monthly_income": 0,
+    "rent_to_income_ratio": 0,
+    "fraud_flags": [
+      "sample string"
+    ],
+    "compliance_flags": [
+      "sample string"
+    ],
+    "recommendation": "sample string",
+    "recommendation_reasoning": "sample string",
+    "key_findings": [
+      "sample string"
+    ],
+    "employment_verification": "sample string",
+    "rental_history_assessment": "sample string"
+  },
+  "has_module_outputs": true,
+  "module_outputs_example": {
+    "artifact_files": [
+      {
+        "file_url": "https://example.com/file.pdf"
+      }
+    ]
+  }
+}

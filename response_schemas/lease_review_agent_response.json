@@ -1,0 +1,76 @@
+{
+  "agent_name": "Lease Review Agent",
+  "agent_id": "699df2472962f6d64b47e427",
+  "description": "Analyzes uploaded lease documents to extract key terms (rent amount, duration, penalties, deposit, clauses), generates a plain-language summary, and flags potential concerns or missing standard clauses for landlord review before signing. Output must include extracted terms and flagged issues.",
+  "agent_type": "json",
+  "accessor": "result",
+  "auto_generated": true,
+  "response_schema": {
+    "rent_amount": "number",
+    "currency": "string",
+    "lease_duration_months": "number",
+    "start_date": "string",
+    "end_date": "string",
+    "deposit_amount": "number",
+    "penalties": [
+      {
+        "type": "string",
+        "description": "string",
+        "amount": "string"
+      }
+    ],
+    "key_clauses": [
+      {
+        "clause_name": "string",
+        "summary": "string",
+        "risk_level": "string"
+      }
+    ],
+    "flagged_concerns": [
+      {
+        "concern": "string",
+        "severity": "string",
+        "suggestion": "string"
+      }
+    ],
+    "missing_clauses": [
+      "string"
+    ],
+    "plain_language_summary": "string",
+    "overall_assessment": "string"
+  },
+  "example_response": {
+    "rent_amount": 0,
+    "currency": "sample string",
+    "lease_duration_months": 0,
+    "start_date": "sample string",
+    "end_date": "sample string",
+    "deposit_amount": 0,
+    "penalties": [
+      {
+        "type": "sample string",
+        "description": "sample string",
+        "amount": "sample string"
+      }
+    ],
+    "key_clauses": [
+      {
+        "clause_name": "sample string",
+        "summary": "sample string",
+        "risk_level": "sample string"
+      }
+    ],
+    "flagged_concerns": [
+      {
+        "concern": "sample string",
+        "severity": "sample string",
+        "suggestion": "sample string"
+      }
+    ],
+    "missing_clauses": [
+      "sample string"
+    ],
+    "plain_language_summary": "sample string",
+    "overall_assessment": "sample string"
+  }
+}

@@ -1,0 +1,80 @@
+{
+  "agent_name": "Payment Insights Agent",
+  "agent_id": "699df2471ca89ee4a276928e",
+  "description": "Analyzes tenant payment history from the wallet ledger, identifies late payment patterns, generates monthly statement summaries, calculates collection rates, and provides collection health insights to landlords. Output must include payment summary stats and pattern analysis.",
+  "agent_type": "json",
+  "accessor": "result",
+  "auto_generated": true,
+  "response_schema": {
+    "total_collected": "number",
+    "total_outstanding": "number",
+    "collection_rate": "number",
+    "on_time_rate": "number",
+    "average_days_late": "number",
+    "total_tenants": "number",
+    "late_payers": [
+      {
+        "tenant_name": "string",
+        "times_late": "number",
+        "average_days_late": "number",
+        "outstanding_amount": "number"
+      }
+    ],
+    "monthly_summary": [
+      {
+        "month": "string",
+        "collected": "number",
+        "expected": "number",
+        "collection_rate": "number"
+      }
+    ],
+    "patterns": [
+      "string"
+    ],
+    "recommendations": [
+      "string"
+    ],
+    "health_score": "number",
+    "health_status": "string"
+  },
+  "example_response": {
+    "total_collected": 0,
+    "total_outstanding": 0,
+    "collection_rate": 0,
+    "on_time_rate": 0,
+    "average_days_late": 0,
+    "total_tenants": 0,
+    "late_payers": [
+      {
+        "tenant_name": "sample string",
+        "times_late": 0,
+        "average_days_late": 0,
+        "outstanding_amount": 0
+      }
+    ],
+    "monthly_summary": [
+      {
+        "month": "sample string",
+        "collected": 0,
+        "expected": 0,
+        "collection_rate": 0
+      }
+    ],
+    "patterns": [
+      "sample string"
+    ],
+    "recommendations": [
+      "sample string"
+    ],
+    "health_score": 0,
+    "health_status": "sample string"
+  },
+  "has_module_outputs": true,
+  "module_outputs_example": {
+    "artifact_files": [
+      {
+        "file_url": "https://example.com/file.pdf"
+      }
+    ]
+  }
+}

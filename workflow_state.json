@@ -1,0 +1,67 @@
+{
+  "project": "OTO~Let - Rental Operating System",
+  "agents": [
+    {
+      "agent_id": "699df2477b974901438b0f41",
+      "name": "Tenant Screening Analyst Agent",
+      "description": "Ingests tenant application data (KYC results, parsed bank statements, income data, rental history) and produces a structured risk score (0-100), affordability analysis, income stability rating, fraud/compliance flags, and an approve/caution/decline recommendation.",
+      "provider": "OpenAI",
+      "model": "gpt-4.1",
+      "temperature": 0.2,
+      "top_p": 1,
+      "file_output": true,
+      "image_output_config": null,
+      "voice_config": null,
+      "tools": [],
+      "trigger": "View Screening Results",
+      "response_schema_file": "response_schemas/tenant_screening_analyst_agent_response.json"
+    },
+    {
+      "agent_id": "699df2472962f6d64b47e427",
+      "name": "Lease Review Agent",
+      "description": "Analyzes uploaded lease documents to extract key terms, generates a plain-language summary, and flags potential concerns or missing standard clauses for landlord review.",
+      "provider": "OpenAI",
+      "model": "gpt-4.1",
+      "temperature": 0.2,
+      "top_p": 1,
+      "file_output": false,
+      "image_output_config": null,
+      "voice_config": null,
+      "tools": [],
+      "trigger": "Analyze Lease",
+      "response_schema_file": "response_schemas/lease_review_agent_response.json"
+    },
+    {
+      "agent_id": "699df2471ca89ee4a276928e",
+      "name": "Payment Insights Agent",
+      "description": "Analyzes tenant payment history from the wallet ledger, identifies late payment patterns, generates monthly statement summaries, calculates collection rates, and provides collection health insights.",
+      "provider": "OpenAI",
+      "model": "gpt-4.1",
+      "temperature": 0.3,
+      "top_p": 1,
+      "file_output": true,
+      "image_output_config": null,
+      "voice_config": null,
+      "tools": [],
+      "trigger": "View Insights",
+      "response_schema_file": "response_schemas/payment_insights_agent_response.json"
+    }
+  ],
+  "workflow": {
+    "nodes": [
+      {"id": "input_node", "type": "Input", "label": "User Input", "nodeCategory": "input"},
+      {"id": "screening_agent", "type": "Agent", "label": "Tenant Screening Analyst", "nodeCategory": "agent"},
+      {"id": "lease_agent", "type": "Agent", "label": "Lease Review Agent", "nodeCategory": "agent"},
+      {"id": "payment_agent", "type": "Agent", "label": "Payment Insights Agent", "nodeCategory": "agent"},
+      {"id": "output_node", "type": "Output", "label": "Output", "nodeCategory": "end"}
+    ],
+    "edges": [
+      {"source": "input_node", "target": "screening_agent"},
+      {"source": "input_node", "target": "lease_agent"},
+      {"source": "input_node", "target": "payment_agent"},
+      {"source": "screening_agent", "target": "output_node"},
+      {"source": "lease_agent", "target": "output_node"},
+      {"source": "payment_agent", "target": "output_node"}
+    ]
+  }
+}
